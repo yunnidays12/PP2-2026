@@ -104,5 +104,48 @@ if __name__ == "__main__" :
             elif user_choice == 5 : 
                 print(statistics(user_list))
 
+            elif user_choice == 6:
+
+                print("1. TXT 파일")
+                print("2. JSON 파일")
+
+                file_choice = int(input("파일 형식을 선택하세요. : "))
+                path = input("파일 경로를 입력하세요. : ")
+
+                if file_choice == 1:
+                    data = read_txt(path)
+
+                    if data is not None:
+                        for item in data:
+                            print(item)
+
+                elif file_choice == 2:
+                    data = read_json(path)
+
+                    if data is not None:
+                        print(data)
+
+                else:
+                    print("잘못된 선택입니다.")
+
+
+            elif user_choice == 7:
+
+                print("1. TXT 파일")
+                print("2. JSON 파일")
+
+                file_choice = int(input("파일 형식을 선택하세요. : "))
+                
+                if file_choice == 1 :
+                    path = "C:\Users\user\Desktop\REPO_202510193\PP2-2026\lab\week11\data\write_txt.txt"
+                    for person in user_list: write_txt(path, person)
+
+                elif file_choice == 2:
+                    path = "C:\Users\user\Desktop\REPO_202510193\PP2-2026\lab\week11\data\write_json.json"
+                    for person in user_list: write_json(path, person)
+
+                else:
+                    print("잘못된 선택입니다.")
+
         except ValueError :
             print("유효하지 않은 입력값입니다.")
