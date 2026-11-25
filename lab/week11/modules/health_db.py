@@ -44,7 +44,7 @@ def write_txt(path, person) :
             f.write(line + "\n")
 
     except FileNotFoundError :
-         print("파일을 찾을 수 없습니다.")
+        print("파일을 찾을 수 없습니다.")
 
 def read_txt(path) :
     result = []
