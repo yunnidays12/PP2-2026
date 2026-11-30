@@ -42,67 +42,7 @@ def statistics(user_list) :
         all_weg += person.weg
         all_bmi += person.bmi
 
-    return (f"총인원 : {person_number}명"
-            f"평균무게 : {round(all_heg / person_number, 3)}"
-            f"평균키 : {round(all_heg / person_number, 3)}cm"
-            f"평균 몸무게 : {round(all_weg/person_number, 3)}kg")
-
-if __name__ == "__main__" :
-
-    user_list = []
-
-    while True :
-        try :
-            print_info()
-            user_choice = int(input("원하는 메뉴를 선택하세요. : "))
-
-            if user_choice == 1 :
-                
-                name = input("이름을 입력하세요. : ")
-
-                while True :
-                    year = int(input("생년을 입력하세요. : "))
-                    if year <= 1900 : print("1900년 이후만 입력할 수 있습니다.")
-                    else : break
-
-                while True :
-                    sex = input("성별을 입력하세요. (남/여) : ")
-                    if sex == "남" or sex == "여" : break
-                    else : print("'남' 또는 '여'만 입력해주세요.") 
-
-                while True :    
-                    weg = float(input("몸무게를 입력하세요. (단위 : kg) : "))
-                    if weg <= 0 : print("0이 아닌 양의 실수여야 합니다.")
-                    else : break
-
-                while True :
-                    heg = float(input("키를 입력하세요. (단위 : cm) : "))
-                    if heg <= 0 : print("0이 아닌 양의 실수여야 합니다.")
-                    else : break
-        
-                user_list.append(add_register(name, year, sex, heg, weg))
-
-            elif user_choice == 2 :
-                print(user_list)
-
-            elif user_choice == 3 :
-                user_name = input("조회할 사람의 이름을 검색하세요. : ")
-                print(serech_the_name(user_list, user_name))
-
-            elif user_choice == 4 :
-                user_name = input("정보를 수정할 사람의 이름을 검색하세요. : ")
-                print("1. 이름 / 2. 생년 / 3. 성별 / 4. 몸무게 / 5. 키")
-                forwhat = int(input("수정할 정보를 고르세요. : "))
-
-                if 1 <= forwhat <= 5 :
-                    replace_thing = input("수정할 내용을 입력하세요. : ")
-                    retouch(user_list, user_name, forwhat, replace_thing)
-                else :
-                    print("1 이상 5 이하의 정수만 입력해주세요.")
-                    continue
-
-            elif user_choice == 5 : 
-                print(statistics(user_list))
-
-        except ValueError :
-            print("유효하지 않은 입력값입니다.")
+    return (f"총인원 : {person_number}명\n"
+            f"평균무게 : {round(all_heg / person_number, 3)}\n"
+            f"평균키 : {round(all_heg / person_number, 3)}cm\n"
+            f"평균 몸무게 : {round(all_weg/person_number, 3)}kg\n")
