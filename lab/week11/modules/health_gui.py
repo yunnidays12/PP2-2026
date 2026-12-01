@@ -49,7 +49,6 @@ class HealthGUI:
         ttk.Button(edit_frame, text="검색 및 상세조회", command=self.gui_search).grid(row=0, column=2, padx=4)
 
         ttk.Label(edit_frame, text="|  수정 항목:").grid(row=0, column=3, padx=4)
-        # 기존 retouch의 keymapping = {1: "name", 2: "year", 3: "sex", 4: "heg", 5: "weg"} 기준
         self.combo_field = ttk.Combobox(
             edit_frame,
             values=["1. 이름", "2. 생년", "3. 성별", "4. 키(heg)", "5. 몸무게(weg)"],
